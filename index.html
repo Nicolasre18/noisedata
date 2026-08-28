@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal / Visual Noise Transport</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✳</span><span>SIGNAL<span class="muted">/</span>NOISE</span></div>
+        <div class="status"><span class="status-dot"></span>LOCAL PROCESSING <span class="mono">v0.1</span></div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow">OPTICAL DATA TRANSPORT <span>•</span> CAMERA-READY PROTOCOL</div>
+        <h1>Move data through<br /><em>the noise.</em></h1>
+        <p class="lede">Encode files into a stream of resilient visual noise. Display it on a screen, record it with a camera, and recover the original data.</p>
+      </section>
+
+      <nav class="mode-tabs" aria-label="Mode selection">
+        <button class="tab active" data-mode="encode"><span>01</span> ENCODE <small>DATA → VIDEO</small></button>
+        <button class="tab" data-mode="decode"><span>02</span> DECODE <small>VIDEO → DATA</small></button>
+      </nav>
+
+      <section id="encode-panel" class="panel active-panel">
+        <div class="section-heading"><div><div class="kicker">TRANSMIT / INPUT</div><h2>Prepare a payload</h2></div><div class="pill"><span class="pulse"></span> READY</div></div>
+        <div class="workspace-grid">
+          <div>
+            <div id="drop-zone" class="drop-zone">
+              <div class="drop-icon">↥</div><h3>Drop a file here</h3><p>or choose a local file to encode</p>
+              <label class="button secondary">SELECT FILE<input id="file-input" type="file" hidden /></label>
+              <div id="file-meta" class="file-meta hidden"></div>
+            </div>
+            <div class="or-line"><span>OR ENTER TEXT DIRECTLY</span></div>
+            <textarea id="text-input" placeholder="Type a message to transmit..."></textarea>
+          </div>
+          <aside class="config-card">
+            <div class="card-title">TRANSMISSION PROFILE <span>⌘</span></div>
+            <div class="config-row"><span>ROBUSTNESS</span><strong>MAX · RS16 ×3</strong></div>
+            <div class="config-row"><span>FRAME GRID</span><strong>32 × 32 CELLS</strong></div>
+            <div class="config-row"><span>OUTPUT</span><strong>1280 × 720 WEBM</strong></div>
+            <div class="config-row"><span>FRAME RATE</span><strong>12 FPS</strong></div>
+            <div class="config-row"><span>PROTECTION</span><strong>CRC-32 + REPEAT</strong></div>
+            <label>ENCRYPTION <input id="enc-enabled" type="checkbox" /><span class="enc-label">AES-256-GCM</span></label>
+            <label class="enc-pass hidden">PASSWORD <output id="enc-kdf">pbkdf2-sha256 · 310k</output><input id="enc-password" type="password" placeholder="Passphrase to protect payload" /></label>
+            <div class="info-note">Visual noise is not encryption. AES-256-GCM is optional and processed locally in your browser.</div>
+            <button id="encode-button" class="button primary full">GENERATE VIDEO <span>→</span></button>
+          </aside>
+        </div>
+        <div id="encode-progress" class="progress-area hidden"><div class="progress-label"><span id="encode-status">Rendering frames</span><span id="encode-percent">0%</span></div><div class="progress-track"><div id="encode-bar"></div></div></div>
+        <div id="encode-result" class="result-card hidden"><div><div class="kicker">OUTPUT READY</div><h3>Noise stream generated</h3><p id="encode-summary"></p></div><video id="preview" controls loop muted></video><a id="download-video" class="button primary" download="signal-noise.webm">DOWNLOAD VIDEO <span>↓</span></a></div>
+      </section>
+
+      <section id="decode-panel" class="panel">
+        <div class="section-heading"><div><div class="kicker">RECEIVE / ANALYSIS</div><h2>Recover a payload</h2></div><div class="pill"><span class="pulse"></span> AWAITING VIDEO</div></div>
+        <div class="workspace-grid decode-grid">
+          <div><div id="decode-drop-zone" class="drop-zone"><div class="drop-icon">⌁</div><h3>Drop a recorded video here</h3><p>Generated streams or camera captures</p><label class="button secondary">SELECT VIDEO<input id="video-input" type="file" accept="video/*" hidden /></label><div id="video-meta" class="file-meta hidden"></div></div><label class="enc-pass dec-pass">PASSWORD <input id="dec-password" type="password" placeholder="Passphrase if the payload is encrypted" /></label><button id="decode-button" class="button primary full decode-action" disabled>ANALYZE &amp; RECOVER <span>→</span></button></div>
+          <aside class="diagnostics"><div class="card-title">LIVE DIAGNOSTICS <span class="live-label">● LIVE</span></div><div class="diag-grid"><div><span>FRAMES ANALYZED</span><strong id="frames-analyzed">—</strong></div><div><span>SYNCHRONIZED</span><strong id="frames-synced">—</strong></div><div><span>FRAMES REJECTED</span><strong id="frames-rejected">—</strong></div><div><span>SYMBOLS DECODED</span><strong id="symbols-decoded">—</strong></div><div><span>PACKETS RECOVERED</span><strong id="packets-recovered">—</strong></div><div><span>CONFIDENCE</span><strong id="confidence">—</strong></div></div><div class="quality"><span>SIGNAL QUALITY</span><div class="quality-bars"><i></i><i></i><i></i><i></i><i></i></div><strong id="quality-text">Waiting for input</strong></div><div id="decode-message" class="decode-message">Upload a generated video to begin frame analysis.</div></aside>
+        </div>
+        <div id="decode-progress" class="progress-area hidden"><div class="progress-label"><span id="decode-status">Scanning video</span><span id="decode-percent">0%</span></div><div class="progress-track"><div id="decode-bar"></div></div></div>
+        <div id="decode-result" class="result-card recovery hidden"><div><div class="kicker">RECOVERY RESULT</div><h3 id="recovery-title">Checksum pending</h3><p id="recovery-summary"></p></div><button id="download-file" class="button primary" disabled>DOWNLOAD RECOVERED FILE <span>↓</span></button></div>
+      </section>
+
+      <footer><span>OPTICAL TRANSPORT LAB</span><span>CRC VERIFIED PAYLOADS <i></i> NO SERVER UPLOADS</span></footer>
+    </main>
+    <script src="crypto.js"></script>
+    <script src="rs.js"></script>
+    <script src="bitrate.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

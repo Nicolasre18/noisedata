@@ -1,0 +1,41 @@
+# Deps
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Env / secretos
+.env
+.env.*
+!.env.example
+
+# Python (server local)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs / temp
+logs/
+*.log
+tmp/
+temp/
+
+# Netlify / build
+.netlify/
+dist/
+build/
+.cache/
+coverage/
+.nyc_output/
