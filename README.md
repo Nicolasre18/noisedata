@@ -6,10 +6,6 @@ Signal / Noise is a local-first prototype for transporting data as camera-readab
 
 No build step is required. Serve this directory with any static server, for example:
 
-```bash
-python -m http.server 5173
-```
-
 Open `http://localhost:5173` in a Chromium-based browser. `MediaRecorder` is used to create the WebM stream locally.
 
 ## Protocol roadmap
