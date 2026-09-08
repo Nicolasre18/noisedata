@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Signal / Noise</title>
+    <meta name="description" content="Privacy policy for Signal / Noise — how data stays local in your browser, what Netlify logs, and how encryption is handled." />
+    <link rel="canonical" href="https://signal-noise.example/privacy.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" href="favicon.ico" />
+    <meta property="og:title" content="Privacy Policy — Signal / Noise" />
+    <meta property="og:description" content="How Signal / Noise keeps your data local, what infrastructure logs exist, and how visual noise differs from encryption." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://signal-noise.example/privacy.html" />
+    <meta property="og:image" content="https://signal-noise.example/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy Policy — Signal / Noise" />
+    <meta name="twitter:description" content="How Signal / Noise keeps your data local, what infrastructure logs exist, and how visual noise differs from encryption." />
+    <meta name="twitter:image" content="https://signal-noise.example/og-image.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand" style="text-decoration:none;color:inherit"><span class="brand-mark">✳</span><span>SIGNAL<span class="muted">/</span>NOISE</span></a>
+        <div class="status"><span class="status-dot"></span>LOCAL PROCESSING <span class="mono">v0.1</span></div>
+      </header>
+
+      <section class="legal">
+        <a href="index.html" class="legal-back">← BACK TO APP</a>
+        <div class="eyebrow">LEGAL <span>•</span> PRIVACY</div>
+        <h1>Privacy Policy</h1>
+        <p class="lede">Signal / Noise is a local-first static application. Your files and messages stay in your browser. This page explains what that means and what limited data our hosting provider may see.</p>
+
+        <h2>Operator</h2>
+        <p>This site is operated by <strong>Optical Transport Lab</strong>, a project identity. There is no separate legal entity or personal data controller named beyond this project.</p>
+
+        <h2>Local-only processing</h2>
+        <p>All encode and decode operations run locally in your browser using JavaScript and the Web APIs (<code>crypto.subtle</code>, <code>MediaRecorder</code>, <code>Canvas</code>). When you drop a file or enter text and click <strong>Generate Video</strong>, the payload is transformed into visual noise entirely on-device. When you decode a video, analysis happens locally. <strong>No payload, file content, or passphrase is uploaded to a server at any point.</strong></p>
+
+        <h2>What we collect</h2>
+        <p>The application itself sets no analytics cookies, runs no trackers, and sends no payload data to any server. We do not collect, store, or process your files, messages, or passphrases.</p>
+
+        <h2>Infrastructure logs (Netlify)</h2>
+        <p>This site is hosted on <strong>Netlify</strong> as a 100% static site (<code>publish = "."</code>). As part of delivering the site, Netlify may collect standard HTTP access and edge logs — such as IP address, user-agent, timestamps, and requested URLs — for operational, security, and performance purposes. These logs are governed by Netlify's own privacy policy and are not used by Optical Transport Lab to identify you or your payloads.</p>
+
+        <h2>Encryption vs. visual noise</h2>
+        <p><strong>Visual noise is obfuscation, not encryption.</strong> The noise-like cell patterns you see in generated videos are a transport encoding. They do not provide confidentiality on their own. If you need confidentiality, enable <strong>AES-256-GCM</strong> in the Transmission Profile. When enabled, your payload is encrypted client-side via the browser-native <code>crypto.subtle</code> with PBKDF2-HMAC-SHA256 (310,000 iterations) and a 12-byte GCM IV; the GCM authentication tag is the authoritative manipulation check. The passphrase never leaves your browser. SHA-256 shown in metadata is a plaintext fingerprint for debugging after the GCM tag passes, not a substitute for it.</p>
+
+        <h2>Data Retention: None</h2>
+        <p><strong>We retain no payload data on our servers.</strong> There are no servers that store your files. All data is ephemeral in your browser session — once you close the tab, the in-memory payload is gone. Generated WebM files you download are stored only where you save them. Dismissing the cookie banner stores a single <code>localStorage</code> key (<code>cookie-consent=1</code>) in your own browser; it is not sent to any server.</p>
+
+        <h2>Cookies</h2>
+        <p>Signal / Noise itself sets no tracking cookies. Only essential infrastructure cookies that Netlify may set for CDN delivery can be present. No <code>document.cookie</code> is written by the application for analytics. See the on-site cookie banner for disclosure and our choice to keep it infrastructure-only.</p>
+
+        <h2>Your choices</h2>
+        <p>You can use the app without enabling encryption, but visual noise alone should not be relied on for sensitive data. You can clear the cookie-banner dismissal by clearing site data / localStorage for this origin. You can block third-party cookies in your browser without breaking the app.</p>
+
+        <h2>Changes</h2>
+        <p>We may update this policy to reflect hosting or feature changes. The effective date below will be updated accordingly.</p>
+
+        <p class="meta">Effective: 2026-09-07 · Contact: via GitHub — Optical Transport Lab · This is a template and not legal advice; review before general availability.</p>
+      </section>
+
+      <footer><span>OPTICAL TRANSPORT LAB</span><span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> &nbsp; CRC VERIFIED PAYLOADS <i></i> NO SERVER UPLOADS</span></footer>
+    </main>
+
+    <div id="cookie-banner" class="cookie-banner hidden-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <span>We use only essential infrastructure cookies for site delivery (Netlify). No tracking. <a href="privacy.html">Learn more</a></span>
+      <span class="banner-actions"><button id="cookie-accept" class="button primary">Got it</button></span>
+    </div>
+    <script>
+      (function(){
+        var b=document.getElementById('cookie-banner');
+        var btn=document.getElementById('cookie-accept');
+        if(!localStorage.getItem('cookie-consent')) b.classList.remove('hidden-banner');
+        btn.addEventListener('click', function(){ localStorage.setItem('cookie-consent','1'); b.classList.add('hidden-banner'); });
+      })();
+    </script>
+  </body>
+</html>

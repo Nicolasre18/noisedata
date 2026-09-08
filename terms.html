@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms &amp; Conditions — Signal / Noise</title>
+    <meta name="description" content="Terms for Signal / Noise — as-is, no warranty, no liability for data loss, visual noise limits, and prohibited use." />
+    <link rel="canonical" href="https://signal-noise.example/terms.html" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" href="favicon.ico" />
+    <meta property="og:title" content="Terms &amp; Conditions — Signal / Noise" />
+    <meta property="og:description" content="As-is terms, no warranty, no liability for data loss, visual noise limits, and prohibited use." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://signal-noise.example/terms.html" />
+    <meta property="og:image" content="https://signal-noise.example/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Terms &amp; Conditions — Signal / Noise" />
+    <meta name="twitter:description" content="As-is terms, no warranty, no liability for data loss, visual noise limits, and prohibited use." />
+    <meta name="twitter:image" content="https://signal-noise.example/og-image.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a href="index.html" class="brand" style="text-decoration:none;color:inherit"><span class="brand-mark">✳</span><span>SIGNAL<span class="muted">/</span>NOISE</span></a>
+        <div class="status"><span class="status-dot"></span>LOCAL PROCESSING <span class="mono">v0.1</span></div>
+      </header>
+
+      <section class="legal">
+        <a href="index.html" class="legal-back">← BACK TO APP</a>
+        <div class="eyebrow">LEGAL <span>•</span> TERMS</div>
+        <h1>Terms &amp; Conditions</h1>
+        <p class="lede">Please read these terms before using Signal / Noise. The tool is provided as-is for local-first visual transport. Visual noise is not a security boundary on its own.</p>
+
+        <h2>As-is, no warranty</h2>
+        <p>Signal / Noise is provided <strong>"as is" without warranty of any kind</strong>, express or implied, including but not limited to merchantability, fitness for a particular purpose, accuracy, or non-infringement. We make no guarantee that encoding or decoding will succeed, be error-free, or meet your requirements.</p>
+
+        <h2>No guarantee of recoverability</h2>
+        <p>Payload recovery depends on display, camera capture, lighting, compression, and transcoding. We provide no guarantee that any payload will be recoverable from a recording. The app's decode gate intentionally blocks downloads unless all checks pass: header CRC-16, Reed–Solomon decode, GCM authentication tag (when encrypted), payload CRC-32, and SHA-256. Failure to recover is expected for degraded captures and is not a defect.</p>
+
+        <h2>Visual noise ≠ encryption; WebM/VP9 transcoding</h2>
+        <p>Visual noise patterns are <strong>obfuscation, not encryption</strong>. Do not rely on visual noise alone for confidentiality. When you enable AES-256-GCM, encryption is performed locally via <code>crypto.subtle</code>; the GCM tag is the authoritative manipulation detector. Separately, WebM/VP9 encoding and any re-transcoding (screen capture, messaging apps, CDN) may introduce bit errors. Reed–Solomon (3-way interleaved RS(255,239), 16-byte parity) corrects up to 8 byte errors per interleave, but beyond that recovery will fail safely. Encrypted streams remain GCM-verified after RS correction.</p>
+
+        <h2>Liability limitation</h2>
+        <p>To the fullest extent permitted by applicable law, <strong>Optical Transport Lab will not be liable</strong> for any loss, corruption, delay, or failure to recover data, nor for any indirect, incidental, consequential, or special damages arising from use or inability to use the tool — even if advised of the possibility. You are responsible for keeping independent backups of any important data before transporting it through the visual channel.</p>
+
+        <h2>Prohibited use</h2>
+        <p>You must not use Signal / Noise for any illegal purpose or to transmit regulated or sensitive data (including but not limited to medical, financial, or government-ID data) without appropriate safeguards and legal basis. You are solely responsible for ensuring your use complies with all laws and regulations that apply to you and your data. Do not use the tool to infringe intellectual property or privacy rights.</p>
+
+        <h2>No server uploads; local-first</h2>
+        <p>The app performs all processing locally in the browser and does not upload payloads to a server. Hosting is static (Netlify) and only standard HTTP access/edge logs may be collected by the provider for delivery. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+
+        <h2>Neutral / global</h2>
+        <p>These terms are offered globally in neutral language and do not designate a specific governing jurisdiction. Nothing in these terms creates a jurisdiction-specific guarantee. Any dispute handling will follow the neutral as-is nature of this open prototype unless a future version specifies otherwise.</p>
+
+        <h2>Changes</h2>
+        <p>We may update these terms to reflect protocol or hosting changes. Continued use after an update constitutes acceptance of the revised terms. Protocol version changes (e.g., SN·03) may break compatibility with videos generated under other versions.</p>
+
+        <p class="meta">Effective: 2026-09-07 · Contact: via GitHub — Optical Transport Lab · This is a template and not legal advice; review before general availability.</p>
+      </section>
+
+      <footer><span>OPTICAL TRANSPORT LAB</span><span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> &nbsp; CRC VERIFIED PAYLOADS <i></i> NO SERVER UPLOADS</span></footer>
+    </main>
+
+    <div id="cookie-banner" class="cookie-banner hidden-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <span>We use only essential infrastructure cookies for site delivery (Netlify). No tracking. <a href="privacy.html">Learn more</a></span>
+      <span class="banner-actions"><button id="cookie-accept" class="button primary">Got it</button></span>
+    </div>
+    <script>
+      (function(){
+        var b=document.getElementById('cookie-banner');
+        var btn=document.getElementById('cookie-accept');
+        if(!localStorage.getItem('cookie-consent')) b.classList.remove('hidden-banner');
+        btn.addEventListener('click', function(){ localStorage.setItem('cookie-consent','1'); b.classList.add('hidden-banner'); });
+      })();
+    </script>
+  </body>
+</html>

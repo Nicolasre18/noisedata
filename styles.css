@@ -597,3 +597,80 @@ footer i {
         line-height: 2.2
     }
 }
+
+/* --- legal pages --- */
+.legal {
+    max-width: 760px;
+    padding: 56px 0 24px
+}
+.legal h1 {
+    font-size: 38px;
+    letter-spacing: -.03em;
+    margin: 0 0 10px
+}
+.legal .lede {
+    max-width: 760px;
+    margin-bottom: 10px
+}
+.legal h2 {
+    font-size: 18px;
+    letter-spacing: -.02em;
+    margin: 34px 0 10px;
+    color: var(--text)
+}
+.legal p, .legal li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted)
+}
+.legal p strong, .legal li strong { color: var(--text) }
+.legal a { color: var(--green); text-decoration: none; border-bottom: 1px solid #3e5730 }
+.legal a:hover { border-color: var(--green) }
+.legal ul { padding-left: 18px; margin: 8px 0 0 }
+.legal .meta {
+    font: 10px var(--mono);
+    letter-spacing: .08em;
+    color: #56615f;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px
+}
+
+/* --- cookie banner --- */
+.cookie-banner {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 20px;
+    background: #111516;
+    border-top: 1px solid var(--line);
+    font: 12px/1.5 var(--sans);
+    color: var(--muted);
+    transform: translateY(0);
+    transition: transform .2s ease
+}
+.cookie-banner.hidden-banner { transform: translateY(100%) }
+.cookie-banner a { color: var(--green); text-decoration: none; border-bottom: 1px solid #3e5730 }
+.cookie-banner .banner-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0 }
+.cookie-banner .button { padding: 8px 14px; font-size: 10px }
+
+/* footer legal links */
+.footer-links a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent }
+.footer-links a:hover { color: var(--text); border-color: var(--line) }
+.legal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    font: 10px var(--mono);
+    letter-spacing: .08em;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 8px 11px
+}
+.legal-back:hover { border-color: var(--green); color: var(--text) }

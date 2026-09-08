@@ -3,7 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Signal / Visual Noise Transport</title>
+    <title>Signal / Noise — Visual Noise Transport</title>
+    <meta name="description" content="Encode files into resilient visual noise, display on a screen, and recover with a camera. Local-first, CRC/RS/GCM-verified, no uploads." />
+    <link rel="canonical" href="https://signal-noise.example/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" href="favicon.ico" />
+    <meta property="og:title" content="Signal / Noise — Visual Noise Transport" />
+    <meta property="og:description" content="Move data through the noise. Local-first visual transport with CRC, Reed-Solomon, and optional AES-GCM." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://signal-noise.example/" />
+    <meta property="og:image" content="https://signal-noise.example/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Signal / Noise — Visual Noise Transport" />
+    <meta name="twitter:description" content="Encode files into resilient visual noise and recover with a camera. Local-first, no server uploads." />
+    <meta name="twitter:image" content="https://signal-noise.example/og-image.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -64,8 +81,21 @@
         <div id="decode-result" class="result-card recovery hidden"><div><div class="kicker">RECOVERY RESULT</div><h3 id="recovery-title">Checksum pending</h3><p id="recovery-summary"></p></div><button id="download-file" class="button primary" disabled>DOWNLOAD RECOVERED FILE <span>↓</span></button></div>
       </section>
 
-      <footer><span>OPTICAL TRANSPORT LAB</span><span>CRC VERIFIED PAYLOADS <i></i> NO SERVER UPLOADS</span></footer>
+      <footer><span>OPTICAL TRANSPORT LAB</span><span class="footer-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> &nbsp; CRC VERIFIED PAYLOADS <i></i> NO SERVER UPLOADS</span></footer>
     </main>
+    <div id="cookie-banner" class="cookie-banner hidden-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+      <span>We use only essential infrastructure cookies for site delivery (Netlify). No tracking. <a href="privacy.html">Learn more</a></span>
+      <span class="banner-actions"><button id="cookie-accept" class="button primary">Got it</button></span>
+    </div>
+    <script>
+      (function(){
+        var b=document.getElementById('cookie-banner');
+        var btn=document.getElementById('cookie-accept');
+        if(!localStorage.getItem('cookie-consent')) b.classList.remove('hidden-banner');
+        btn.addEventListener('click', function(){ localStorage.setItem('cookie-consent','1'); b.classList.add('hidden-banner'); });
+        btn.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); btn.click(); }});
+      })();
+    </script>
     <script src="crypto.js"></script>
     <script src="rs.js"></script>
     <script src="bitrate.js"></script>
